@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<title>SİMA keçidi</title>
+<style>
+body{font:18px/1.5 system-ui,sans-serif;max-width:26rem;margin:0 auto;padding:3rem 1.25rem;color:#1c2530;background:#fff}
+h1{font-size:1.4rem}
+a{display:block;padding:1rem;border-radius:.6rem;background:#1c2530;color:#fff;text-align:center;text-decoration:none;font-weight:600}
+[hidden]{display:none}
+p{color:#4a5664}
+</style>
+</head>
+<body>
+<h1>SİMA tətbiqinə keçid</h1>
+<a id="open" hidden>SİMA-nı aç</a>
+<p id="msg">Link natamamdır. Botda yenidən /giris yazın.</p>
+<p>Bu, şəxsi köməkçi səhifədir, dövlət portalı deyil. Heç bir məlumat soruşmur və saxlamır. Yalnız girişi özünüz başlatmısınızsa təsdiqləyin.</p>
+<script>
+// Sorğu ünvanın # hissəsindədir: brauzer bu hissəni serverə göndərmir.
+const query = location.hash.slice(1);
+if (/^[A-Za-z0-9+\/=_%-]{100,6000}$/.test(query)) {
+  const a = document.getElementById("open");
+  a.href = "sima://web-to-app?data=https://api.mygovid.gov.az/ssoauth/api/sima?tsquery=" + query;
+  a.hidden = false;
+  document.getElementById("msg").textContent = "Düyməyə toxunun. SİMA açılmasa, menyudan (⋮) səhifəni Chrome-da açın.";
+}
+</script>
+</body>
+</html>
